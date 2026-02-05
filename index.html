@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homeostazi Test Uygulaması - Naci Karhan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+        }
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .correct-anim {
+            animation: pulse-green 0.5s;
+        }
+        .wrong-anim {
+            animation: shake 0.5s;
+        }
+        @keyframes pulse-green {
+            0% { background-color: transparent; }
+            50% { background-color: #4ade80; }
+            100% { background-color: transparent; }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .signature {
+            font-size: 0.9rem;
+            color: #4b5563;
+            font-weight: 600;
+            text-align: center;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="app" class="max-w-2xl mx-auto w-full flex-grow">
+        <!-- Giriş Bölümü -->
+        <div id="home-screen" class="glass p-8 text-center">
+            <h1 class="text-3xl font-bold text-blue-800 mb-4">🏠 Homeostazi Rehberi</h1>
+            <p class="text-gray-600 mb-6 italic">"Vücudun Kararlı İç Dengesi: Yaşamın Anahtarı"</p>
+            
+            <div class="bg-blue-50 p-4 rounded-lg mb-6 text-left border-l-4 border-blue-500">
+                <p class="text-sm font-semibold text-blue-900">🎯 Uygulama Bilgisi:</p>
+                <ul class="text-xs text-blue-800 mt-2 space-y-1">
+                    <li>✅ 2024 MEB Güncel Müfredat Uyumluluğu</li>
+                    <li>✅ 25 Soru / 5 Seçenekli (A-E)</li>
+                    <li>✅ Kronometre ve Ses Simülasyonu</li>
+                    <li>✅ Detaylı Başarı Karnesi</li>
+                    <li>✅ 🔀 Akıllı Soru Karıştırma Modu Aktif!</li>
+                </ul>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4">
+                <button onclick="showScreen('explore-screen')" class="bg-indigo-600 text-white py-3 px-6 rounded-xl font-semibold btn-hover">🔍 Konuyu Keşfet (Özet)</button>
+                <button onclick="startQuiz()" class="bg-green-600 text-white py-3 px-6 rounded-xl font-semibold btn-hover">🚀 Kendini Dene (Teste Başla)</button>
+            </div>
+        </div>
+
+        <!-- Keşfet Bölümü -->
+        <div id="explore-screen" class="glass p-8 hidden">
+            <button onclick="showScreen('home-screen')" class="text-blue-600 font-semibold mb-4 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                Geri Dön
+            </button>
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">📖 Homeostazi Nedir?</h2>
+            <div class="space-y-4 text-gray-700 text-sm leading-relaxed overflow-y-auto max-h-[60vh] pr-2">
+                <p><strong>Homeostazi:</strong> Değişen dış çevre koşullarına rağmen vücudun iç ortamını sabit tutma eğilimidir. Vücudun pH değeri, sıcaklığı, su oranı ve mineral dengesi gibi değerlerin belirli sınırlar içinde kalması hayati önem taşır.</p>
+                <p><strong>Geri Bildirim (Feedback):</strong> Sistemler genellikle negatif geri bildirim ile çalışır. Bir değer normalin dışına çıktığında sistem onu tersi yöne çekerek dengeye getirir.</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Isı Dengesi:</strong> Hipotalamus denetiminde titreme veya terleme ile ayarlanır.</li>
+                    <li><strong>Kan Şekeri:</strong> İnsülin ve Glukagon hormonları ile dengelenir.</li>
+                    <li><strong>Su Dengesi:</strong> ADH hormonu ve böbrekler aracılığıyla kontrol edilir.</li>
+                    <li><strong>pH Dengesi:</strong> Solunum hızı ve böbrekler tarafından ayarlanır. Kanın pH'ı ~7.4 civarında tutulur.</li>
+                </ul>
+                <p class="bg-yellow-100 p-2 rounded border-l-4 border-yellow-500 font-medium">💡 Unutma: Homeostazinin bozulması hastalıkların başlangıcı veya yaşamın sona ermesi anlamına gelebilir.</p>
+            </div>
+        </div>
+
+        <!-- Test Bölümü -->
+        <div id="quiz-screen" class="glass p-6 hidden relative">
+            <div class="flex justify-between items-center mb-4">
+                <span id="timer" class="bg-red-100 text-red-600 px-3 py-1 rounded-full font-mono font-bold">⏱ 00:00</span>
+                <span id="progress" class="text-sm font-semibold text-gray-500">Soru: 1/25</span>
+            </div>
+            
+            <div id="question-container" class="mb-6">
+                <h3 id="question-text" class="text-lg font-semibold text-gray-800 mb-4">Soru metni buraya gelecek...</h3>
+                <div id="options-container" class="grid grid-cols-1 gap-3">
+                    <!-- Seçenekler dinamik yüklenecek -->
+                </div>
+            </div>
+
+            <div id="feedback-area" class="mt-4 hidden p-4 rounded-lg text-center font-bold"></div>
+            <div id="explanation-area" class="mt-2 hidden text-xs text-gray-600 italic p-2 border-t border-gray-100"></div>
+
+            <div class="mt-6 flex justify-between">
+                <button onclick="exitQuiz()" class="text-gray-400 text-sm underline">Sınavı Yarıda Kes</button>
+                <button id="next-btn" onclick="nextQuestion()" class="hidden bg-blue-600 text-white py-2 px-6 rounded-lg font-semibold btn-hover">Sıradaki Soru</button>
+            </div>
+        </div>
+
+        <!-- Sonuç Bölümü -->
+        <div id="result-screen" class="glass p-8 text-center hidden">
+            <h2 class="text-3xl font-bold text-blue-800 mb-2">Sınav Tamamlandı! 🎉</h2>
+            <div id="badge-area" class="my-6">
+                <!-- Rozet buraya gelecek -->
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 mb-8">
+                <div class="bg-green-50 p-4 rounded-xl border border-green-100">
+                    <p class="text-xs text-green-600 uppercase font-bold">Doğru</p>
+                    <p id="res-correct" class="text-2xl font-bold text-green-700">0</p>
+                </div>
+                <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                    <p class="text-xs text-red-600 uppercase font-bold">Yanlış</p>
+                    <p id="res-wrong" class="text-2xl font-bold text-red-700">0</p>
+                </div>
+                <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                    <p class="text-xs text-blue-600 uppercase font-bold">Başarı</p>
+                    <p id="res-percent" class="text-2xl font-bold text-blue-700">%0</p>
+                </div>
+                <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-100">
+                    <p class="text-xs text-yellow-600 uppercase font-bold">Süre</p>
+                    <p id="res-time" class="text-2xl font-bold text-yellow-700">0dk</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button onclick="startQuiz()" class="bg-blue-600 text-white py-3 px-6 rounded-xl font-semibold btn-hover">🔄 Yeniden Dene</button>
+                <button onclick="showScreen('home-screen')" class="bg-gray-200 text-gray-700 py-3 px-6 rounded-xl font-semibold btn-hover">🏠 Ana Menü</button>
+            </div>
+            <p class="mt-6 text-xs text-gray-400">Sonuç ekranını kaydedip paylaşmayı unutma!</p>
+        </div>
+    </div>
+
+    <!-- İmza -->
+    <div class="signature">
+        Tasarım: Naci Karhan
+    </div>
+
+    <script>
+        // Soru Veritabanı (25 Soru - MEB Müfredatı)
+        const questionsDB = [
+            {
+                q: "İç ortamın belirli sınırlar arasında sabit tutulması olayına ne ad verilir?",
+                o: ["Metabolizma", "Homeostazi", "Anabolizma", "Fagositoz", "Adaptasyon"],
+                a: 1,
+                e: "Homeostazi, değişen dış çevreye rağmen kararlı bir iç denge kurmaktır."
+            },
+            {
+                q: "Vücut sıcaklığı yükseldiğinde gerçekleşen olaylardan hangisi homeostaziyi korumaya yöneliktir?",
+                o: ["Titreme", "Kılcal damarların büzülmesi", "Terleme", "Metabolizma hızlanması", "İştah artışı"],
+                a: 2,
+                e: "Terleme, buharlaşma yoluyla vücut ısısını düşürür."
+            },
+            {
+                q: "İnsan kanının normal pH değeri yaklaşık kaçtır?",
+                o: ["6.2", "7.0", "7.4", "8.1", "5.5"],
+                a: 2,
+                e: "Kan pH'ı 7.4'tür. 7.0 altına düşmesi veya 7.8 üstüne çıkması ölüme neden olabilir."
+            },
+            {
+                q: "Kan şekerini (glikoz) düşüren hormon hangisidir?",
+                o: ["Glukagon", "Adrenalin", "Tiroksin", "İnsülin", "Kortizol"],
+                a: 3,
+                e: "İnsülin, glikozun hücrelere geçişini sağlayarak kan şekerini düşürür."
+            },
+            {
+                q: "Vücutta su miktarının azalması durumunda hipofizden salgılanan hangi hormon böbreklerden su emilimini artırır?",
+                o: ["ADH (Vazopressin)", "Oksitosin", "LTH", "STH", "ACTH"],
+                a: 0,
+                e: "ADH, böbrek kanallarından suyun geri emilmesini sağlayarak su kaybını önler."
+            },
+            {
+                q: "Homeostatik dengenin düzenlenmesinde görev alan 'Sinir Sistemi' ve 'Endokrin Sistem' arasındaki en temel fark nedir?",
+                o: ["Hücre yapıları", "Hız ve etki süresi", "Görevi", "Enzim kullanımı", "Enerji ihtiyacı"],
+                a: 1,
+                e: "Sinir sistemi çok hızlı ve kısa süreli etki ederken, endokrin sistem daha yavaş ama uzun süreli etki eder."
+            },
+            {
+                q: "Vücutta kalsiyum dengesini sağlayan zıt (antagonist) çalışan iki hormon hangisidir?",
+                o: ["İnsülin - Glukagon", "Kalsitonin - Parathormon", "Adrenalin - Noradrenalin", "Östrojen - Progesteron", "Kortizol - Aldosteron"],
+                a: 1,
+                e: "Kalsitonin kandan kemiğe, parathormon kemikten kana kalsiyum geçişini sağlar."
+            },
+            {
+                q: "Vücut ısısının merkezini kontrol eden ve homeostazinin 'termostat' görevini gören yapı hangisidir?",
+                o: ["Omurilik", "Beyincik", "Hipotalamus", "Talamus", "Orta Beyin"],
+                a: 2,
+                e: "Hipotalamus vücudun termostatı gibidir; sıcaklığı denetler."
+            },
+            {
+                q: "Bir ürünün, kendisini üreten sistemi durdurması olayına ne ad verilir?",
+                o: ["Pozitif geri bildirim", "Negatif geri bildirim", "Fagositoz", "Difüzyon", "Osmoz"],
+                a: 1,
+                e: "Negatif geri bildirim (feedback), dengenin bozulmasını engelleyen temel mekanizmadır."
+            },
+            {
+                q: "Egzersiz yapan bir insanda kan pH'ının düşmesinin (asitleşme) nedeni hangisidir?",
+                o: ["Su miktarının artması", "Karbondioksit ($CO_2$) birikimi", "Oksijen artışı", "Üre artışı", "Glikoz azalması"],
+                a: 1,
+                e: "$CO_2$ kanda karbonik aside dönüşerek pH'ı düşürür."
+            },
+            {
+                q: "Hangi olay 'Pozitif Geri Bildirim'e örnektir?",
+                o: ["Kan şekerinin ayarlanması", "Doğum sırasında oksitosin salgısı", "Vücut ısısının ayarlanması", "Kalsiyum dengesi", "Su dengesi"],
+                a: 1,
+                e: "Oksitosin salgısı doğumu tetikler ve doğum bitene kadar artmaya devam eder (pozitif feedback)."
+            },
+            {
+                q: "Kanda kalsiyum miktarının normalin altına düşmesi durumunda hangi bez uyarılır?",
+                o: ["Tiroid", "Paratiroid", "Adrenal", "Hipofiz", "Pankreas"],
+                a: 1,
+                e: "Düşük kalsiyum paratiroid bezinden parathormon salgılanmasını tetikler."
+            },
+            {
+                q: "Böbreklerde sodyum ve potasyum dengesini (tuz dengesi) sağlayan hormon hangisidir?",
+                o: ["Aldosteron", "Kortizol", "İnsülin", "Adrenalin", "Tiroksin"],
+                a: 0,
+                e: "Aldosteron böbreklerden sodyum emilimini, potasyum atılımını düzenler."
+            },
+            {
+                q: "Kanda karbondioksit miktarı arttığında solunum merkezleri nasıl tepki verir?",
+                o: ["Solunumu yavaşlatır", "Solunumu hızlandırır", "Durdurur", "Etki etmez", "Kan basıncını düşürür"],
+                a: 1,
+                e: "$CO_2$ asitliği artırdığı için vücut solunumu hızlandırarak $CO_2$'yi dışarı atmaya çalışır."
+            },
+            {
+                q: "Aşağıdakilerden hangisi bir homeostatik olay değildir?",
+                o: ["Terleme ile serinleme", "Boşaltım ile üre atımı", "Yemekten sonra insülin artışı", "Hücre bölünmesi", "Titreme ile ısınma"],
+                a: 3,
+                e: "Hücre bölünmesi bir büyüme/üreme olayıdır, doğrudan iç denge ayarı değildir."
+            },
+            {
+                q: "Soğuk havada kılcal damarların büzülmesinin (vazokonstriksiyon) amacı nedir?",
+                o: ["Isı kaybını önlemek", "Isı üretimini durdurmak", "Kan basıncını düşürmek", "Su emilimini artırmak", "Hücreleri beslemek"],
+                a: 0,
+                e: "Damarlar daralarak ısının deri yüzeyinden kaçmasını engeller."
+            },
+            {
+                q: "Pankreasın Langerhans adacıklarından salgılanan hormonlar hangi sistemi denetler?",
+                o: ["Su dengesi", "Kan şekeri", "Kalsiyum", "Sodyum", "Bağışıklık"],
+                a: 1,
+                e: "İnsülin ve Glukagon buradan salgılanarak şekeri dengeler."
+            },
+            {
+                q: "Açlık durumunda kan şekerini yükseltmek için devreye giren hormon hangisidir?",
+                o: ["İnsülin", "Glukagon", "Parathormon", "Vazopressin", "Oksitosin"],
+                a: 1,
+                e: "Glukagon karaciğerdeki glikojeni glikoza çevirerek kana verir."
+            },
+            {
+                q: "Homeostazinin bozulması durumunda ilk hangi sistem denetleyici olarak devreye girer?",
+                o: ["Destek Sistemi", "Dolaşım Sistemi", "Sinir Sistemi", "Sindirim Sistemi", "Kas Sistemi"],
+                a: 2,
+                e: "Sinir sistemi elektriksel iletimle anlık tepkiler verir."
+            },
+            {
+                q: "Böbreklerin kanı süzerek idrar oluşturması hangi temel amaca yöneliktir?",
+                o: ["Enerji üretimi", "Vitamin sentezi", "Homeostazinin korunması", "Hücre onarımı", "Kan yapımı"],
+                a: 2,
+                e: "Zararlı atıkların atılması iç dengenin en kritik parçalarından biridir."
+            },
+            {
+                q: "Korku ve heyecan anında kan şekerini hızla yükselten hormon hangisidir?",
+                o: ["Kalsitonin", "Adrenalin", "Prolaktin", "STH", "Melatonin"],
+                a: 1,
+                e: "Adrenalin acil durumlarda enerji ihtiyacı için şekeri artırır."
+            },
+            {
+                q: "Glikozun fazlasının karaciğer ve kaslarda depolanma formu nedir?",
+                o: ["Nişasta", "Selüloz", "Glikojen", "Kitin", "Yağ"],
+                a: 2,
+                e: "İnsanlarda glikoz fazlası glikojen olarak depolanır."
+            },
+            {
+                q: "Deniz suyu içen bir insanda homeostatik dengenin bozulma nedeni nedir?",
+                o: ["Sıcaklık artışı", "Hücrelerin aşırı su kaybetmesi", "Glikoz artışı", "pH yükselmesi", "Solunumun durması"],
+                a: 1,
+                e: "Deniz suyu çok tuzlu olduğu için ozmozla hücrelerden su çeker."
+            },
+            {
+                q: "Aşağıdakilerden hangisi homeostazide görev alan efektör (tepki organı) olabilir?",
+                o: ["Göz", "Kulak", "Kas", "Burun", "Beyin Kabuğu"],
+                a: 2,
+                e: "Kaslar ve bezler (salgı üreten) tepkiyi gerçekleştiren organlardır."
+            },
+            {
+                q: "Aşağıdakilerden hangisi homeostazi için doğru bir ifadedir?",
+                o: ["Sadece memelilerde görülür.", "İç ortamın her zaman aynı kalmasıdır.", "Dinamik bir dengedir ve sürekli ayarlanır.", "Çevre değiştikçe vücut pH'ı da değişir.", "Hormonlar homeostazide rol oynamaz."],
+                a: 2,
+                e: "Homeostazi sabit bir durağanlık değil, sürekli dalgalanan ama kontrol altında tutulan dinamik bir dengedir."
+            }
+        ];
+
+        let activeQuestions = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let wrong = 0;
+        let timerInterval;
+        let seconds = 0;
+        let isAnswered = false;
+
+        function showScreen(screenId) {
+            document.querySelectorAll('#app > div').forEach(div => div.classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        // Fisher-Yates Karıştırma Algoritması
+        function shuffleArray(array) {
+            let shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function startQuiz() {
+            // Soruları karıştır ve yeni diziye ata
+            activeQuestions = shuffleArray(questionsDB);
+            
+            currentQuestion = 0;
+            score = 0;
+            wrong = 0;
+            seconds = 0;
+            isAnswered = false;
+            showScreen('quiz-screen');
+            loadQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                seconds++;
+                let m = Math.floor(seconds / 60).toString().padStart(2, '0');
+                let s = (seconds % 60).toString().padStart(2, '0');
+                document.getElementById('timer').innerText = `⏱ ${m}:${s}`;
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            const q = activeQuestions[currentQuestion];
+            document.getElementById('progress').innerText = `Soru: ${currentQuestion + 1}/${activeQuestions.length}`;
+            document.getElementById('question-text').innerText = q.q;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            q.o.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "text-left p-4 rounded-lg border-2 border-gray-100 btn-hover bg-white text-sm md:text-base hover:border-blue-500 font-medium";
+                btn.innerText = `${String.fromCharCode(65 + index)}) ${opt}`;
+                btn.onclick = () => checkAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('feedback-area').classList.add('hidden');
+            document.getElementById('explanation-area').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            isAnswered = false;
+        }
+
+        function checkAnswer(index, btn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeQuestions[currentQuestion];
+            const feedback = document.getElementById('feedback-area');
+            const explanation = document.getElementById('explanation-area');
+
+            if (index === q.a) {
+                score++;
+                btn.classList.add('bg-green-100', 'border-green-500', 'text-green-700', 'correct-anim');
+                feedback.innerText = "🔔 TEBRİKLER! (Doğru Cevap Sesi)";
+                feedback.className = "mt-4 p-4 rounded-lg text-center font-bold bg-green-100 text-green-700";
+            } else {
+                wrong++;
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-700', 'wrong-anim');
+                feedback.innerText = "❌ DİKKAT! (Yanlış Cevap Sesi)";
+                feedback.className = "mt-4 p-4 rounded-lg text-center font-bold bg-red-100 text-red-700";
+                
+                // Doğru cevabı göster
+                const buttons = document.getElementById('options-container').children;
+                buttons[q.a].classList.add('bg-green-50', 'border-green-300');
+            }
+
+            feedback.classList.remove('hidden');
+            explanation.innerText = `💡 Bilgi: ${q.e}`;
+            explanation.classList.remove('hidden');
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < activeQuestions.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function exitQuiz() {
+            const confirmBox = confirm("Sınavı sonlandırmak istediğine emin misin? İlerlemen kaybolacak.");
+            if (confirmBox) {
+                clearInterval(timerInterval);
+                showScreen('home-screen');
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            showScreen('result-screen');
+            
+            document.getElementById('res-correct').innerText = score;
+            document.getElementById('res-wrong').innerText = wrong;
+            const percent = Math.round((score / activeQuestions.length) * 100);
+            document.getElementById('res-percent').innerText = `%${percent}`;
+            
+            let m = Math.floor(seconds / 60);
+            let s = seconds % 60;
+            document.getElementById('res-time').innerText = `${m}dk ${s}sn`;
+
+            // Rozet Belirleme
+            const badgeArea = document.getElementById('badge-area');
+            let badge = "";
+            let message = "";
+            
+            if (percent === 100) {
+                badge = "🏆";
+                message = "Homeostazi Ustası!";
+            } else if (percent >= 80) {
+                badge = "🥇";
+                message = "Harika Başarı!";
+            } else if (percent >= 50) {
+                badge = "🥈";
+                message = "İyi Gidiyorsun!";
+            } else {
+                badge = "📚";
+                message = "Biraz Daha Tekrar!";
+            }
+
+            badgeArea.innerHTML = `
+                <div class="text-6xl mb-2 animate-bounce">${badge}</div>
+                <p class="text-xl font-bold text-indigo-700">${message}</p>
+                <p class="text-xs text-gray-500">Tebrikler, MEB Müfredat Testini Tamamladın!</p>
+            `;
+        }
+    </script>
+</body>
+</html>
